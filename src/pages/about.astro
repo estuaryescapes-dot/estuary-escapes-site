@@ -1,0 +1,185 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const aboutRaw = await Astro.glob('../content/pages/about.md');
+const about = aboutRaw[0];
+const fm = about?.frontmatter ?? {};
+
+const boatRaw = await Astro.glob('../content/pages/boat.md');
+const boat = boatRaw[0];
+const boatFm = boat?.frontmatter ?? {};
+---
+
+<Layout
+  title={fm.seo_title || "About Brian Hutchinson — Darwin Fishing Guide | Estuary Escapes"}
+  description={fm.seo_description || "Brian Hutchinson is a licensed, accredited barramundi fishing guide based in Darwin, NT. Owner-operator of Estuary Escapes, guiding the tidal creeks and river systems of the Top End."}
+>
+
+  <!-- ── Banner ── -->
+  <div class="page-banner">
+    <div class="container--text">
+      <span class="label">Your guide</span>
+      <h1>About Brian</h1>
+      <p>Licensed, accredited, and thoroughly at home on these waterways.</p>
+    </div>
+  </div>
+
+  <!-- ── About Brian ── -->
+  <section>
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-main">
+          <div class="prose">
+            {about?.Content ? <about.Content /> : (
+              <p>Brian Hutchinson has been fishing the Top End's tidal creeks, estuaries and river systems for decades. As owner-operator of Estuary Escapes, he brings a patient, methodical approach to guiding — reading the tides, positioning the boat, and putting clients on the fish without the hustle.</p>
+            )}
+          </div>
+
+          {fm.qualifications && fm.qualifications.length > 0 && (
+            <div class="qualifications-box" style="margin-top:2.5rem;">
+              <p class="label">Licences &amp; accreditation</p>
+              <ul>
+                {fm.qualifications.map((q) => <li>{q}</li>)}
+              </ul>
+            </div>
+          )}
+
+          {fm.seasons_text && (
+            <div style="margin-top:2.5rem;">
+              <h3>The Seasons</h3>
+              <p class="prose" style="margin-top:0.75rem;">{fm.seasons_text}</p>
+            </div>
+          )}
+
+          {fm.waterways_text && (
+            <div style="margin-top:2rem;">
+              <h3>The Waterways</h3>
+              <p class="prose" style="margin-top:0.75rem;">{fm.waterways_text}</p>
+            </div>
+          )}
+        </div>
+
+        <div class="about-sidebar">
+          {fm.brian_photo
+            ? <img src={fm.brian_photo} alt="Brian Hutchinson" class="about-photo" />
+            : <div class="about-photo-placeholder">Brian's photo to be added via CMS</div>
+          }
+          <a href="/contact" class="btn btn--green" style="margin-top:1.5rem;display:block;text-align:center;">Make an Enquiry</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ── The Boat ── -->
+  <section>
+    <div class="container">
+      <span class="label">The vessel</span>
+      <h2>{boatFm.vessel_name || 'MV Reel Escape'}</h2>
+      {boatFm.vessel_description && (
+        <p class="section-intro" style="margin-top:0.75rem;max-width:640px;">{boatFm.vessel_description}</p>
+      )}
+
+      {boatFm.vessel_photo && (
+        <div class="boat-photo" style="margin-top:2.5rem;">
+          <img src={boatFm.vessel_photo} alt="MV Reel Escape" />
+        </div>
+      )}
+
+      <div class="specs-grid" style="margin-top:2.5rem;">
+
+        {boatFm.specs_hull && boatFm.specs_hull.length > 0 && (
+          <div class="specs-card">
+            <p class="specs-card__heading">Hull</p>
+            <ul>
+              {boatFm.specs_hull.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        )}
+
+        {boatFm.specs_navigation && boatFm.specs_navigation.length > 0 && (
+          <div class="specs-card">
+            <p class="specs-card__heading">Navigation &amp; Electronics</p>
+            <ul>
+              {boatFm.specs_navigation.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        )}
+
+        {boatFm.specs_propulsion && boatFm.specs_propulsion.length > 0 && (
+          <div class="specs-card">
+            <p class="specs-card__heading">Propulsion &amp; Control</p>
+            <ul>
+              {boatFm.specs_propulsion.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        )}
+
+        {boatFm.specs_comfort && boatFm.specs_comfort.length > 0 && (
+          <div class="specs-card">
+            <p class="specs-card__heading">Comfort &amp; Amenities</p>
+            <ul>
+              {boatFm.specs_comfort.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        )}
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-green" style="text-align:center;">
+    <div class="container--text">
+      <h2>Ready to get out on the water?</h2>
+      <p style="margin:1rem 0 2rem;">Get in touch to talk through dates and packages. Spots fill quickly in the dry season.</p>
+      <a href="/contact" class="btn btn--white">Make an Enquiry</a>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .about-photo {
+    width: 100%;
+    border-radius: 4px;
+    object-fit: cover;
+    aspect-ratio: 4/5;
+  }
+  .about-photo-placeholder {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: var(--sky);
+    border-radius: 4px;
+    border: 1px solid var(--mist);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--silver);
+    font-size: 0.82rem;
+    text-align: center;
+    padding: 1rem;
+  }
+  .boat-photo img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .section-intro { color: var(--slate); font-size: 1rem; }
+  .cta-green { padding: 5rem 3rem; }
+
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-sidebar { order: -1; }
+    .about-photo, .about-photo-placeholder { aspect-ratio: 3/2; }
+    .boat-photo img { height: 240px; }
+    .specs-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .specs-grid { grid-template-columns: 1fr; }
+  }
+</style>

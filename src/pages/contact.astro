@@ -1,0 +1,182 @@
+---
+import Layout from '../layouts/Layout.astro';
+import siteData from '../content/settings/site.json';
+---
+
+<Layout
+  title="Book a Fishing Charter Darwin — Contact Estuary Escapes"
+  description="Enquire about guided barramundi fishing charters in Darwin and the Top End. Get in touch with Brian Hutchinson to check dates and availability — Harbour, Billabong and Run-off escapes."
+>
+
+  <div class="page-banner">
+    <div class="container--text">
+      <span class="label">Get in touch</span>
+      <h1>Contact &amp; Enquiries</h1>
+      <p>Reach out to Brian directly to talk through packages, dates, and what to expect on the water.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- ── Enquiry Form ── -->
+        <div class="contact-form-col">
+          <h2 style="font-size:1.4rem;margin-bottom:0.35rem;">Send an enquiry</h2>
+          <p style="color:var(--slate);font-size:0.9rem;margin-bottom:2rem;">Brian will get back to you as soon as possible, usually within a day or two.</p>
+
+          <form
+            name="enquiry"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="enquiry-form"
+          >
+            <input type="hidden" name="form-name" value="enquiry" />
+            <p style="display:none;"><label>Don't fill this in: <input name="bot-field" /></label></p>
+
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="first_name" class="form-label">First name</label>
+                <input type="text" id="first_name" name="first_name" class="form-input" required placeholder="Brian" />
+              </div>
+              <div class="form-field">
+                <label for="last_name" class="form-label">Last name</label>
+                <input type="text" id="last_name" name="last_name" class="form-input" required placeholder="Hutchinson" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="email" class="form-label">Email address</label>
+              <input type="email" id="email" name="email" class="form-input" required placeholder="you@example.com" />
+            </div>
+
+            <div class="form-field">
+              <label for="phone" class="form-label">Phone number <span style="color:var(--silver);font-weight:400;">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="0400 000 000" />
+            </div>
+
+            <div class="form-field">
+              <label for="package" class="form-label">Package of interest</label>
+              <select id="package" name="package" class="form-input">
+                <option value="">— Select one —</option>
+                <option value="run-off">Run-off Fishing Escape</option>
+                <option value="billabong">Billabong Escape</option>
+                <option value="harbour-full">Harbour Escape — Full Day</option>
+                <option value="harbour-half">Harbour Escape — Half Day</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="dates" class="form-label">Preferred dates or timeframe</label>
+              <input type="text" id="dates" name="dates" class="form-input" placeholder="e.g. June–July 2025, or flexible" />
+            </div>
+
+            <div class="form-field">
+              <label for="group" class="form-label">Group size</label>
+              <input type="text" id="group" name="group" class="form-input" placeholder="e.g. 2 adults" />
+            </div>
+
+            <div class="form-field">
+              <label for="message" class="form-label">Anything else you'd like to know</label>
+              <textarea id="message" name="message" class="form-input" rows="5" placeholder="Any questions, special requirements, or context that might help Brian..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--green" style="width:100%;">Send enquiry</button>
+          </form>
+        </div>
+
+        <!-- ── Contact Sidebar ── -->
+        <aside class="contact-sidebar">
+
+          <div class="contact-box">
+            <p class="label">Direct contact</p>
+            {siteData.phone && (
+              <div class="contact-detail">
+                <p class="contact-detail__label">Phone</p>
+                <p class="contact-detail__val">
+                  <a href={`tel:${siteData.phone.replace(/\s/g, '')}`}>{siteData.phone}</a>
+                </p>
+              </div>
+            )}
+            {siteData.email && (
+              <div class="contact-detail">
+                <p class="contact-detail__label">Email</p>
+                <p class="contact-detail__val">
+                  <a href={`mailto:${siteData.email}`}>{siteData.email}</a>
+                </p>
+              </div>
+            )}
+            {siteData.address && (
+              <div class="contact-detail">
+                <p class="contact-detail__label">Postal address</p>
+                <p class="contact-detail__val">{siteData.address}</p>
+              </div>
+            )}
+          </div>
+
+          {(siteData.instagram || siteData.facebook) && (
+            <div class="contact-box contact-box--sky">
+              <p class="label">Social</p>
+              {siteData.instagram && (
+                <div class="contact-detail">
+                  <p class="contact-detail__label">Instagram</p>
+                  <p class="contact-detail__val">
+                    <a href={siteData.instagram} target="_blank" rel="noopener noreferrer">@estuaryescapes</a>
+                  </p>
+                </div>
+              )}
+              {siteData.facebook && (
+                <div class="contact-detail">
+                  <p class="contact-detail__label">Facebook</p>
+                  <p class="contact-detail__val">
+                    <a href={siteData.facebook} target="_blank" rel="noopener noreferrer">Estuary Escapes</a>
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div class="contact-box contact-box--water">
+            <p class="label" style="color:rgba(255,255,255,0.55);">Good to know</p>
+            <p>Spots fill fast, especially in the dry season. Get in touch early to secure your preferred dates.</p>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .enquiry-form select.form-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23506060' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    padding-right: 2.5rem;
+  }
+
+  .enquiry-form textarea.form-input {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  @media (max-width: 900px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .contact-sidebar { order: -1; }
+  }
+</style>

@@ -1,0 +1,354 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+# ─── COLLECTIONS ───────────────────────────────────────────────────────────────
+
+collections:
+
+  # ── SITE SETTINGS ────────────────────────────────────────────────────────────
+
+  - name: settings
+    label: Site Settings
+    files:
+
+      - name: contact
+        label: Contact & Business Details
+        file: src/content/settings/site.json
+        format: json
+        fields:
+          - label: Phone
+            name: phone
+            widget: string
+            hint: "e.g. 0414 29 29 00"
+          - label: Email
+            name: email
+            widget: string
+          - label: Postal Address
+            name: address
+            widget: string
+            hint: "e.g. PO Box 36352 Winnellie NT 0821"
+          - label: Instagram URL
+            name: instagram
+            widget: string
+            hint: "Full URL — e.g. https://instagram.com/estuaryescapes"
+            required: false
+          - label: Facebook Page URL
+            name: facebook
+            widget: string
+            hint: "Full URL — e.g. https://facebook.com/estuaryescapes"
+            required: false
+          - label: Instagram Section Blurb
+            name: instagram_blurb
+            widget: text
+            hint: "Short line beneath the 'Follow along' heading on the home page"
+            default: "Brian posts from the water most sessions — catches, conditions, what's happening."
+
+  # ── PAGES ────────────────────────────────────────────────────────────────────
+
+  - name: pages
+    label: Pages
+    files:
+
+      - name: home
+        label: Home Page
+        file: src/content/pages/home.md
+        fields:
+          - label: SEO Page Title
+            name: seo_title
+            widget: string
+            hint: "Appears in browser tab and Google results — aim for 50–60 characters"
+            default: "Estuary Escapes — Guided Fishing Charters, Darwin NT"
+            required: false
+          - label: SEO Description
+            name: seo_description
+            widget: text
+            hint: "1–2 sentences shown in Google results — aim for 140–160 characters. Include 'Darwin fishing charters' or 'barramundi fishing'."
+            required: false
+          - label: Hero Heading
+            name: hero_heading
+            widget: string
+            hint: "The large heading on the home page hero"
+            default: "Switch off and escape."
+          - label: Hero Subtext
+            name: hero_subtext
+            widget: text
+            hint: "1–2 sentences beneath the headline. Keep it short."
+            default: "Estuary Escapes runs guided fishing charters through the tidal creeks and river systems of the Top End."
+          - label: Hero Background Photo
+            name: hero_photo
+            widget: image
+            hint: "Wide landscape photo — used as the hero background. Best if horizontal/landscape."
+            required: false
+          - label: Guide Blurb (About Brian strip)
+            name: guide_blurb
+            widget: text
+            hint: "Short paragraph about Brian that appears in the 'About Brian' strip on the home page"
+            required: false
+
+      - name: about
+        label: About Page
+        file: src/content/pages/about.md
+        fields:
+          - label: SEO Page Title
+            name: seo_title
+            widget: string
+            hint: "e.g. 'About Brian Hutchinson — Darwin Fishing Guide | Estuary Escapes'"
+            required: false
+          - label: SEO Description
+            name: seo_description
+            widget: text
+            hint: "1–2 sentences for Google — include 'Darwin fishing guide' or 'licensed barramundi guide NT'"
+            required: false
+          - label: Brian's Story
+            name: body
+            widget: markdown
+            hint: "Brian's personal story — how long he's been fishing the NT, what drew him here, what he wants guests to experience. His own voice."
+          - label: Brian's Photo
+            name: brian_photo
+            widget: image
+            hint: "A portrait or action shot of Brian on the water"
+            required: false
+          - label: Qualifications & Licences
+            name: qualifications
+            widget: list
+            hint: "One per line — licences, accreditations, certifications"
+            field:
+              label: Qualification
+              name: item
+              widget: string
+          - label: Seasons Text
+            name: seasons_text
+            widget: text
+            hint: "Describe the fishing seasons — run-off (Feb–May), dry season, when to come and what to expect"
+            required: false
+          - label: Waterways Text
+            name: waterways_text
+            widget: text
+            hint: "Describe the rivers, creeks and estuary systems — which ones, what makes them special, what guests see out there"
+            required: false
+
+      - name: boat
+        label: The Boat (MV Reel Escape)
+        file: src/content/pages/boat.md
+        fields:
+          - label: Vessel Name
+            name: vessel_name
+            widget: string
+            default: "MV Reel Escape"
+          - label: Make & Model
+            name: vessel_model
+            widget: string
+            default: "Sea Adex Typhoon 6 — built to 2D survey requirements"
+            required: false
+          - label: Vessel Description
+            name: vessel_description
+            widget: text
+            hint: "A sentence or two about why the boat was built and what makes it suited to these waters"
+            required: false
+          - label: Vessel Photo
+            name: vessel_photo
+            widget: image
+            required: false
+          - label: Hull
+            name: specs_hull
+            widget: list
+            hint: "Hull and build specs — one item per line"
+            field:
+              label: Item
+              name: item
+              widget: string
+            required: false
+          - label: Navigation & Electronics
+            name: specs_navigation
+            widget: list
+            hint: "Navigation and electronics equipment — one item per line"
+            field:
+              label: Item
+              name: item
+              widget: string
+          - label: Propulsion & Control
+            name: specs_propulsion
+            widget: list
+            hint: "Engine, electric motor, trim tabs, anchor — one item per line"
+            field:
+              label: Item
+              name: item
+              widget: string
+          - label: Comfort & Amenities
+            name: specs_comfort
+            widget: list
+            hint: "Seating, fridge, shade, facilities — one item per line"
+            field:
+              label: Item
+              name: item
+              widget: string
+
+      - name: terms
+        label: Terms & Conditions
+        file: src/content/pages/terms.md
+        fields:
+          - label: Terms & Conditions
+            name: body
+            widget: markdown
+            hint: "Full T&Cs — booking policy, cancellation terms, liability, safety, catch policy"
+
+  # ── ESCAPE PACKAGES ──────────────────────────────────────────────────────────
+  # 'create: false' — edit the three existing packages only.
+  # Each package has its own URL (/packages/harbour, /packages/billabong, etc.)
+  # and its own SEO title and description to target specific search queries.
+
+  - name: packages
+    label: Escape Packages
+    folder: src/content/packages
+    create: false
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - label: Package Name
+        name: title
+        widget: string
+      - label: Display Order
+        name: order
+        widget: number
+        hint: "1 = shown first on the packages page"
+        default: 1
+      - label: Season / Availability
+        name: season
+        widget: string
+        hint: "e.g. 'Late February – May' or 'May – November'"
+        required: false
+      - label: Duration
+        name: duration
+        widget: string
+        hint: "e.g. 'Half day or full day' or '1 to 8 days'"
+        required: false
+      - label: Location
+        name: location
+        widget: string
+        hint: "Where this escape operates — shown beneath the package name"
+      - label: Package Photo
+        name: photo
+        widget: image
+        required: false
+      - label: Short Description (used in package listing)
+        name: description
+        widget: text
+        hint: "2–3 sentences shown on the packages overview page — keep punchy"
+        required: false
+      - label: Full Description
+        name: body
+        widget: markdown
+        hint: "Main description on the individual package page — what the experience is like, what guests should expect. More detail here is good for SEO."
+      - label: Pricing
+        name: pricing
+        widget: text
+        hint: "e.g. '$475 full day / $275 half day per person' — or describe your pricing for multi-day trips"
+        required: false
+      - label: Inclusions
+        name: inclusions
+        widget: list
+        hint: "What's included — one item per line"
+        field:
+          label: Inclusion
+          name: item
+          widget: string
+      - label: What to Bring
+        name: what_to_bring
+        widget: list
+        hint: "What guests should bring — one item per line"
+        field:
+          label: Item
+          name: item
+          widget: string
+        required: false
+      - label: Additional Notes
+        name: notes
+        widget: text
+        hint: "Any extra details — fine print, seasonal notes, add-ons available, etc."
+        required: false
+      - label: SEO Page Title
+        name: seo_title
+        widget: string
+        hint: "Optional override — e.g. 'Harbour Barramundi Fishing Darwin | Estuary Escapes'. Leave blank to use the default."
+        required: false
+      - label: SEO Description
+        name: seo_description
+        widget: text
+        hint: "Optional override — write a 140–160 character description targeting search terms for this specific package. Leave blank to use the default."
+        required: false
+
+  # ── GALLERY ──────────────────────────────────────────────────────────────────
+
+  - name: gallery
+    label: Gallery
+    folder: src/content/gallery
+    create: true
+    slug: "{{slug}}"
+    summary: "{{caption}}"
+    fields:
+      - label: Caption
+        name: caption
+        widget: string
+        hint: "Short description — e.g. '89cm barramundi — Tommy Cut'"
+      - label: Photo
+        name: photo
+        widget: image
+      - label: Display Order
+        name: order
+        widget: number
+        hint: "Lower numbers appear first in the gallery"
+        default: 99
+
+  # ── FISH SPECIES ─────────────────────────────────────────────────────────────
+
+  - name: species
+    label: Fish Species
+    folder: src/content/species
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - label: Species Name
+        name: title
+        widget: string
+      - label: Display Order
+        name: order
+        widget: number
+        default: 99
+      - label: Description
+        name: description
+        widget: text
+        hint: "2–3 sentences about this species — what makes them fun to catch, any distinctive behaviour"
+      - label: Photo
+        name: photo
+        widget: image
+        required: false
+
+  # ── FAQ ──────────────────────────────────────────────────────────────────────
+  # These appear as an accordion on the home page and generate FAQPage schema
+  # for Google rich results. Add, edit, or reorder freely.
+
+  - name: faq
+    label: FAQ
+    folder: src/content/faq
+    create: true
+    slug: "{{slug}}"
+    summary: "{{question}}"
+    fields:
+      - label: Question
+        name: question
+        widget: string
+        hint: "Write it as someone would type it into Google — e.g. 'Do I need a fishing licence on a charter?'"
+      - label: Answer
+        name: answer
+        widget: text
+        hint: "Plain, honest answer — 2–4 sentences. Mention relevant place names (Darwin, Top End, NT) naturally where they fit."
+      - label: Display Order
+        name: order
+        widget: number
+        hint: "Lower numbers appear first"
+        default: 99

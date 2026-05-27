@@ -1,0 +1,106 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const pkgFiles = await Astro.glob('../../content/packages/*.md');
+const packages = pkgFiles
+  .map(f => ({
+    ...f.frontmatter,
+    slug: f.file.split('/').pop().replace('.md', ''),
+  }))
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+---
+
+<Layout
+  title="Fishing Packages — Estuary Escapes Darwin"
+  description="Three guided barramundi fishing escapes in Darwin and the Top End — Harbour, Billabong and Run-off. Day trips and extended packages with licensed guide Brian Hutchinson."
+>
+
+  <div class="page-banner">
+    <div class="container--text">
+      <span class="label">What's on offer</span>
+      <h1>Fishing Escapes</h1>
+      <p>Three distinct experiences across the seasons — each shaped by the tides, the waterways, and what the fish are doing. Not sure which one suits? <a href="/contact" style="color:var(--water);">Get in touch</a> and Brian will point you in the right direction.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="pkg-teaser-grid">
+        {packages.map(pkg => (
+          <a href={`/packages/${pkg.slug}`} class="pkg-teaser pkg-teaser--link">
+            {pkg.photo
+              ? <img src={pkg.photo} alt={pkg.title} class="pkg-teaser__img" />
+              : <div class="pkg-teaser__img pkg-teaser__img--placeholder"></div>
+            }
+            <div class="pkg-teaser__body">
+              <p class="pkg-teaser__meta">{pkg.season || ' '}</p>
+              {pkg.location && <p class="pkg-teaser__loc">📍 {pkg.location}</p>}
+              <h2 class="pkg-teaser__heading">{pkg.title}</h2>
+              <p>{pkg.description || ''}</p>
+              <div class="pkg-teaser__footer">
+                {pkg.pricing
+                  ? <span class="pkg-teaser__price">{pkg.pricing}</span>
+                  : <span class="pkg-teaser__price" style="color:var(--silver);font-style:italic;font-weight:400;">Enquire for pricing</span>
+                }
+                <span class="pkg-teaser__link">View details →</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-water" style="text-align:center;">
+    <div class="container--text">
+      <h2>Not sure which escape is right for you?</h2>
+      <p style="margin:1rem 0 2rem;">Get in touch and Brian will help you figure out the best option based on timing and what you're after.</p>
+      <a href="/contact" class="btn btn--white">Make an Enquiry</a>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .pkg-teaser--link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .pkg-teaser--link:hover {
+    box-shadow: 0 4px 20px rgba(44,56,56,0.1);
+    transform: translateY(-2px);
+  }
+  .pkg-teaser__img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+  }
+  .pkg-teaser__img--placeholder {
+    background: var(--sky);
+    height: 210px;
+  }
+  .pkg-teaser__body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .pkg-teaser__heading {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+  .pkg-teaser p {
+    color: var(--slate);
+    font-size: 0.88rem;
+    line-height: 1.72;
+    flex: 1;
+    margin-bottom: 1.75rem;
+  }
+  .cta-water { padding: 5rem 3rem; }
+
+  @media (max-width: 768px) {
+    .pkg-teaser-grid { grid-template-columns: 1fr; }
+  }
+</style>

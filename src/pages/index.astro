@@ -1,0 +1,436 @@
+---
+import Layout from '../layouts/Layout.astro';
+import siteData from '../content/settings/site.json';
+
+const homeRaw = await Astro.glob('../content/pages/home.md');
+const home = homeRaw[0]?.frontmatter ?? {};
+
+const pkgFiles = await Astro.glob('../content/packages/*.md');
+const packages = pkgFiles
+  .map(f => ({ ...f.frontmatter, slug: f.file.split('/').pop().replace('.md', '') }))
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+const speciesFiles = await Astro.glob('../content/species/*.md');
+const species = speciesFiles
+  .map(f => ({ ...f.frontmatter }))
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+const faqFiles = await Astro.glob('../content/faq/*.md');
+const faqs = faqFiles
+  .map(f => ({ ...f.frontmatter }))
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+// FAQPage structured data for Google rich results
+const faqSchema = faqs.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+} : null;
+---
+
+<Layout
+  title={home.seo_title || 'Estuary Escapes — Guided Fishing Charters, Darwin NT'}
+  description={home.seo_description || 'Guided barramundi fishing charters through the tidal creeks and river systems of the Top End. Licensed Darwin fishing guide Brian Hutchinson — Harbour, Billabong and Run-off escapes.'}
+>
+  {faqSchema && (
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  )}
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    {home.hero_photo
+      ? <img src={home.hero_photo} alt="Barramundi fishing in the Top End, Darwin NT" class="hero__bg" />
+      : <div class="hero__bg hero__bg--placeholder"></div>
+    }
+    <div class="hero__overlay"></div>
+    <div class="hero__brand">
+      <img src="/images/logo.webp" alt="Estuary Escapes" class="hero__logo" />
+    </div>
+    <div class="hero__content container">
+      <span class="label" style="color:rgba(255,255,255,0.6);">Darwin, Northern Territory</span>
+      <h1>{home.hero_heading || 'Switch off and escape.'}</h1>
+      <p>{home.hero_subtext || 'Estuary Escapes runs guided fishing charters through the tidal creeks and river systems of the Top End.'}</p>
+      <div class="hero__btns">
+        <a href="/packages" class="btn btn--white">View Packages</a>
+        <a href="/contact" class="btn btn--outline-white">Make an Enquiry</a>
+        <a href="/about" class="btn btn--outline-white">About Brian</a>
+      </div>
+      <p class="hero__note">Spots fill fast — <a href="/contact">get in touch early</a></p>
+    </div>
+  </section>
+
+  <!-- ── PACKAGES OVERVIEW ── -->
+  <section class="section-packages">
+    <div class="container">
+      <span class="label">What's on offer</span>
+      <h2>Fishing Escapes</h2>
+      <p class="section-intro">Three distinct experiences across the seasons — each one shaped by the tides, the waterways, and what the fish are doing.</p>
+      <div class="pkg-teaser-grid" style="margin-top:2.5rem;">
+        {packages.map(pkg => (
+          <a href={`/packages/${pkg.slug}`} class="pkg-teaser pkg-teaser--link">
+            {pkg.photo
+              ? <img src={pkg.photo} alt={pkg.title} class="pkg-teaser__img" />
+              : <div class="pkg-teaser__img pkg-teaser__img--placeholder"></div>
+            }
+            <div class="pkg-teaser__body">
+              <p class="pkg-teaser__meta">{pkg.season || ' '}</p>
+              {pkg.location && <p class="pkg-teaser__loc">📍 {pkg.location}</p>}
+              <h3>{pkg.title}</h3>
+              <p>{pkg.description || ''}</p>
+              <div class="pkg-teaser__footer">
+                {pkg.pricing
+                  ? <span class="pkg-teaser__price">{pkg.pricing}</span>
+                  : <span class="pkg-teaser__price" style="color:var(--silver);font-style:italic;font-weight:400;">Enquire for pricing</span>
+                }
+                <span class="pkg-teaser__link">View details →</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ── SPECIES ── -->
+  <section>
+    <div class="container">
+      <span class="label">What you'll be chasing</span>
+      <h2>Target Species</h2>
+      <div class="species-grid" style="margin-top:2.5rem;">
+        {species.map(sp => (
+          <div class="species-card">
+            {sp.photo
+              ? <img src={sp.photo} alt={sp.title} class="species-card__img" />
+              : <div class="species-card__img" style="display:flex;align-items:center;justify-content:center;background:var(--sky);color:var(--silver);font-size:0.8rem;">No photo yet</div>
+            }
+            <div class="species-card__body">
+              <h3>{sp.title}</h3>
+              {sp.description && <p>{sp.description}</p>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ── ABOUT STRIP ── -->
+  <section>
+    <div class="container">
+      <div class="about-strip">
+        <div class="about-strip__text">
+          <span class="label">Your guide</span>
+          <h2>Brian Hutchinson</h2>
+          <p>{home.guide_blurb || "Brian has been fishing these waters for decades. He's a licensed and accredited guide with a methodical, patient approach — he reads the tides, positions the boat right, and puts you on the fish. There's no hustle here, just good fishing."}</p>
+          <a href="/about" class="btn btn--water" style="margin-top:1.5rem;">Learn more about Brian</a>
+        </div>
+        <div class="about-strip__img">
+          <div class="about-strip__img-placeholder">Photo of Brian to be added</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ── FAQ ── -->
+  {faqs.length > 0 && (
+    <section class="section-faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-heading">
+            <span class="label">Common questions</span>
+            <h2>Before you head out</h2>
+            <p>Everything you need to know before booking a charter with Estuary Escapes.</p>
+            <a href="/contact" class="btn btn--outline" style="margin-top:1.5rem;">Ask Brian a question</a>
+          </div>
+          <div class="faq-list">
+            {faqs.map(faq => (
+              <details class="faq-item">
+                <summary class="faq-question">{faq.question}</summary>
+                <p class="faq-answer">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <hr class="rule" />
+
+  <!-- ── INSTAGRAM ── -->
+  <section class="section-instagram">
+    <div class="container">
+      <span class="label">Follow along</span>
+      <h2>On the water</h2>
+      {siteData.instagram_blurb && <p class="section-intro">{siteData.instagram_blurb}</p>}
+      {siteData.instagram
+        ? (
+          <p style="margin-top:1.5rem;">
+            <a href={siteData.instagram} target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+              Follow @estuaryescapes on Instagram
+            </a>
+          </p>
+        )
+        : (
+          <p style="margin-top:1.5rem;color:var(--silver);font-size:0.88rem;font-style:italic;">Instagram link to be added.</p>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-green" style="text-align:center;">
+    <div class="container--text">
+      <h2>Ready to get out on the water?</h2>
+      <p style="margin:1rem 0 2rem;">Spots fill fast, especially heading into the dry season. Get in touch early to lock in your dates.</p>
+      <a href="/contact" class="btn btn--white">Make an Enquiry</a>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: flex-end;
+    padding-top: var(--nav-h);
+    overflow: hidden;
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .hero__bg--placeholder {
+    background: linear-gradient(160deg, var(--water-deep) 0%, var(--water) 50%, var(--sky) 100%);
+  }
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(44,56,56,0.55) 0%, rgba(44,56,56,0.35) 60%, rgba(44,56,56,0.65) 100%);
+    z-index: 1;
+  }
+  .hero__brand {
+    position: absolute;
+    top: calc(var(--nav-h) + 2.5rem);
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .hero__logo {
+    height: 160px;
+    width: auto;
+    filter: drop-shadow(0 2px 18px rgba(0,0,0,0.45));
+    pointer-events: auto;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    padding-top: 2rem;
+    padding-bottom: 6rem;
+  }
+  .hero__content h1 {
+    color: var(--white);
+    margin-bottom: 1.25rem;
+    max-width: 640px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+  .hero__content p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.08rem;
+    max-width: 520px;
+    margin-bottom: 2.25rem;
+  }
+  .hero__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+  .btn--outline-white {
+    display: inline-block;
+    padding: 0.95rem 2.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: var(--sans);
+    border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.55);
+    color: var(--white);
+    background: transparent;
+    text-align: center;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn--outline-white:hover {
+    border-color: rgba(255,255,255,0.9);
+    background: rgba(255,255,255,0.08);
+  }
+  .hero__note {
+    margin-top: 1.75rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+  }
+  .hero__note a { color: rgba(255,255,255,0.65); text-decoration: underline; }
+
+  /* ── Section intro text ── */
+  .section-intro {
+    color: var(--slate);
+    font-size: 1rem;
+    max-width: 580px;
+    margin-top: 0.5rem;
+  }
+
+  /* ── Package teasers ── */
+  .pkg-teaser--link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .pkg-teaser--link:hover {
+    box-shadow: 0 4px 20px rgba(44,56,56,0.1);
+    transform: translateY(-2px);
+  }
+  .pkg-teaser__img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  .pkg-teaser__img--placeholder {
+    background: var(--sky);
+    height: 200px;
+  }
+  .pkg-teaser__body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .pkg-teaser {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* ── About strip ── */
+  .about-strip {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-strip__text p {
+    color: var(--slate);
+    font-size: 0.98rem;
+    margin-top: 1rem;
+  }
+  .about-strip__img-placeholder {
+    background: var(--sky);
+    border-radius: 4px;
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--silver);
+    font-size: 0.82rem;
+    text-align: center;
+    padding: 1rem;
+    border: 1px solid var(--mist);
+  }
+
+  /* ── FAQ ── */
+  .section-faq { background: var(--cream); }
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .faq-heading p {
+    color: var(--slate);
+    font-size: 0.95rem;
+    margin-top: 0.75rem;
+    line-height: 1.7;
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--mist);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--mist);
+    padding: 0;
+  }
+  .faq-question {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    padding: 1.25rem 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    line-height: 1.4;
+  }
+  .faq-question::-webkit-details-marker { display: none; }
+  .faq-question::after {
+    content: '+';
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--water);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  details[open] .faq-question::after {
+    content: '−';
+  }
+  .faq-answer {
+    color: var(--slate);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    padding-bottom: 1.25rem;
+    max-width: 560px;
+  }
+
+  /* ── Instagram ── */
+  .section-instagram { background: var(--sky); }
+
+  /* ── CTA ── */
+  .cta-green { padding: 5rem 3rem; }
+
+  @media (max-width: 900px) {
+    .faq-layout { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  @media (max-width: 768px) {
+    .hero { min-height: 75vh; }
+    .hero__logo { height: 110px; }
+    .hero__btns { flex-direction: column; gap: 0.65rem; }
+    .about-strip { grid-template-columns: 1fr; gap: 2rem; }
+    .about-strip__img { display: none; }
+    .pkg-teaser-grid { grid-template-columns: 1fr; }
+    .species-grid { grid-template-columns: 1fr; }
+  }
+</style>

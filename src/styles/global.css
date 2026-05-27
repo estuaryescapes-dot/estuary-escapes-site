@@ -1,0 +1,235 @@
+/* ─── DESIGN TOKENS ─────────────────────────────────────────────────────────── */
+
+:root {
+  --white:       #ffffff;
+  --cream:       #f6f2eb;
+  --sky:         #e4f1f6;
+  --water:       #5ba8be;
+  --water-light: #8dc8d8;
+  --water-deep:  #38849c;
+  --green:       #5c9168;
+  --green-light: #7db088;
+  --charcoal:    #2c3838;
+  --slate:       #506060;
+  --silver:      #8aaab2;
+  --mist:        #cde3eb;
+  --sand:        #e4dcd0;
+
+  --serif: 'Lora', Georgia, serif;
+  --sans:  'DM Sans', system-ui, sans-serif;
+
+  --max-w: 1200px;
+  --max-w-text: 780px;
+  --nav-h: 80px;
+}
+
+/* ─── RESET ──────────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--charcoal); font-family: var(--sans); font-weight: 300; line-height: 1.6; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--sans); }
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────────────────────────────── */
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; color: var(--charcoal); }
+h1 { font-size: clamp(2.4rem, 4vw, 3.2rem); }
+h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+h3 { font-size: 1.3rem; }
+p { line-height: 1.82; }
+
+/* ─── LAYOUT ─────────────────────────────────────────────────────────────────── */
+
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 3rem; }
+.container--text { max-width: var(--max-w-text); margin: 0 auto; padding: 0 3rem; }
+section { padding: 5rem 3rem; }
+
+/* ─── BUTTONS ────────────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-block;
+  padding: 0.95rem 2.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: var(--sans);
+  border-radius: 2px;
+  border: none;
+  text-align: center;
+  transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.88; }
+.btn--green { background: var(--green); color: white; }
+.btn--water { background: var(--water); color: white; }
+.btn--outline { background: transparent; border: 1px solid var(--sand); color: var(--slate); }
+.btn--white { background: white; color: var(--water-deep); }
+
+/* ─── SECTION LABELS ─────────────────────────────────────────────────────────── */
+
+.label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 0.75rem;
+}
+
+/* ─── DIVIDERS / BORDERS ─────────────────────────────────────────────────────── */
+
+.rule { height: 1px; background: var(--mist); border: none; margin: 0; }
+
+/* ─── PACKAGE INCLUDES LIST ──────────────────────────────────────────────────── */
+
+.includes-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.includes-list li { color: var(--slate); font-size: 0.9rem; }
+.includes-list li::before { content: "— "; }
+
+/* ─── RICH TEXT (from CMS markdown) ─────────────────────────────────────────── */
+
+.prose { color: var(--slate); font-size: 0.98rem; line-height: 1.85; font-weight: 300; }
+.prose p + p { margin-top: 1.25rem; }
+.prose h2, .prose h3 { margin-top: 2rem; margin-bottom: 0.75rem; color: var(--charcoal); }
+
+/* ─── PAGE BANNER ────────────────────────────────────────────────────────────── */
+
+.page-banner {
+  background: var(--sky);
+  padding-top: calc(var(--nav-h) + 4rem);
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--mist);
+}
+.page-banner .label { margin-bottom: 1rem; }
+.page-banner h1 { margin-bottom: 1rem; }
+.page-banner p { color: var(--slate); font-size: 1.05rem; max-width: 520px; }
+
+/* ─── CARD ───────────────────────────────────────────────────────────────────── */
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.card__body { padding: 1.5rem; }
+
+/* ─── SPECIES CARD ───────────────────────────────────────────────────────────── */
+
+.species-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.species-card { background: var(--white); border-radius: 4px; overflow: hidden; border: 1px solid var(--mist); }
+.species-card__img { width: 100%; height: 190px; object-fit: cover; background: var(--water); }
+.species-card__body { padding: 1.5rem; }
+.species-card h3 { margin-bottom: 0.75rem; }
+.species-card p { color: var(--slate); font-size: 0.88rem; line-height: 1.75; }
+
+/* ─── PACKAGE TEASER CARD ────────────────────────────────────────────────────── */
+
+.pkg-teaser-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.pkg-teaser {
+  background: var(--cream);
+  border: 1px solid var(--sand);
+  border-radius: 4px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+.pkg-teaser__meta { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); margin-bottom: 0.35rem; }
+.pkg-teaser__loc { font-size: 0.78rem; color: var(--water); margin-bottom: 0.85rem; }
+.pkg-teaser h3 { margin-bottom: 0.75rem; font-size: 1.3rem; }
+.pkg-teaser p { color: var(--slate); font-size: 0.88rem; line-height: 1.72; flex: 1; margin-bottom: 1.75rem; }
+.pkg-teaser__footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1.25rem; border-top: 1px solid var(--mist); }
+.pkg-teaser__price { color: var(--charcoal); font-weight: 600; font-size: 0.95rem; }
+.pkg-teaser__link { background: none; border: none; color: var(--green); font-size: 0.85rem; font-weight: 600; padding: 0; }
+
+/* ─── PACKAGE DETAIL (packages page) ────────────────────────────────────────── */
+
+.pkg-detail { display: grid; grid-template-columns: 3fr 2fr; gap: 4rem; align-items: start; }
+.pkg-detail__season { color: var(--silver); font-size: 0.8rem; margin-bottom: 1.25rem; }
+.pkg-detail h2 { margin-bottom: 0.4rem; }
+.pkg-detail__loc { color: var(--water); font-size: 0.85rem; margin-bottom: 1.5rem; }
+.pkg-detail__pricing-box { background: var(--cream); border-radius: 4px; padding: 1.75rem; border: 1px solid var(--sand); position: sticky; top: calc(var(--nav-h) + 1rem); }
+.pkg-detail__pricing-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); margin-bottom: 1rem; }
+.pkg-detail__price { color: var(--charcoal); font-size: 1rem; font-weight: 400; line-height: 1.7; margin-bottom: 1.25rem; }
+.pkg-detail__notes { color: var(--silver); font-size: 0.78rem; font-style: italic; margin-top: 1rem; }
+
+/* ─── INSTAGRAM GRID ─────────────────────────────────────────────────────────── */
+
+.instagram-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
+.instagram-grid__item { aspect-ratio: 1; overflow: hidden; border-radius: 2px; background: var(--sky); }
+.instagram-grid__item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ─── GALLERY GRID ───────────────────────────────────────────────────────────── */
+
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
+.gallery-item { border-radius: 3px; overflow: hidden; position: relative; }
+.gallery-item img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.gallery-item figcaption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+  padding: 1.5rem 0.9rem 0.65rem;
+  color: rgba(255,255,255,0.82);
+  font-size: 0.72rem;
+}
+
+/* ─── CONTACT FORM ───────────────────────────────────────────────────────────── */
+
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.25rem; }
+.form-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--charcoal); }
+.form-input {
+  width: 100%;
+  padding: 0.78rem;
+  border: 1px solid var(--sand);
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  background: var(--white);
+  outline: none;
+}
+.form-input:focus { border-color: var(--water); }
+
+/* ─── BOAT SPECS GRID ────────────────────────────────────────────────────────── */
+
+.specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.specs-card { background: var(--white); border-radius: 4px; padding: 1.75rem; border: 1px solid var(--mist); }
+.specs-card__heading { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--water-deep); margin-bottom: 1rem; }
+.specs-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.specs-card li { color: var(--slate); font-size: 0.88rem; line-height: 1.5; }
+.specs-card li::before { content: "— "; }
+
+/* ─── ABOUT GRID ─────────────────────────────────────────────────────────────── */
+
+.about-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 5rem; align-items: start; }
+.qualifications-box { background: var(--cream); padding: 1.5rem; border-radius: 4px; border: 1px solid var(--sand); margin-top: 1rem; }
+.qualifications-box .label { margin-bottom: 0.85rem; }
+.qualifications-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.qualifications-box li { color: var(--slate); font-size: 0.85rem; }
+.qualifications-box li::before { content: "— "; }
+
+/* ─── CTA SECTIONS ───────────────────────────────────────────────────────────── */
+
+.cta-green { background: var(--green); }
+.cta-water { background: var(--water); }
+.cta-green h2, .cta-water h2 { color: white; }
+.cta-green p, .cta-water p { color: rgba(255,255,255,0.78); }
+
+/* ─── CONTACT SIDEBAR ────────────────────────────────────────────────────────── */
+
+.contact-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+.contact-box { background: var(--white); border-radius: 4px; padding: 2rem; border: 1px solid var(--sand); }
+.contact-box--sky { background: var(--sky); border-color: var(--mist); }
+.contact-box--water { background: var(--water); }
+.contact-box--water p { color: white; }
+.contact-box .label { margin-bottom: 1.25rem; }
+.contact-detail { margin-bottom: 1rem; }
+.contact-detail__label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--silver); margin-bottom: 0.2rem; }
+.contact-detail__val { font-size: 0.9rem; color: var(--charcoal); }
+
+/* ─── NOTE BOX ───────────────────────────────────────────────────────────────── */
+
+.note-box { background: var(--white); border-left: 4px solid var(--water); border-radius: 4px; padding: 1.5rem 1.75rem; margin-bottom: 2.75rem; }
+.note-box .label { color: var(--water); margin-bottom: 0.6rem; }
+.note-box p { color: var(--slate); font-size: 0.88rem; line-height: 1.72; }

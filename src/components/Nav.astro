@@ -1,0 +1,190 @@
+---
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/packages', label: 'Packages' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<header class:list={['site-nav', { 'site-nav--transparent': isHome }]}>
+  <div class="nav-inner container">
+    {!isHome && (
+      <a href="/" class="nav-logo" aria-label="Estuary Escapes — home">
+        <img src="/images/logo.webp" alt="Estuary Escapes" height="52" />
+      </a>
+    )}
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        {links.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class:list={['nav-link', { 'nav-link--active': currentPath === href || (href !== '/' && currentPath.startsWith(href)) }]}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="/contact" class="btn btn--green nav-cta">Book Now</a>
+
+    <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--mist);
+    height: var(--nav-h);
+  }
+
+  .site-nav--transparent {
+    background: transparent;
+    border-bottom: none;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .site-nav--transparent .nav-link {
+    color: rgba(255,255,255,0.82);
+    transition: color 0.25s;
+  }
+  .site-nav--transparent .nav-link:hover,
+  .site-nav--transparent .nav-link--active {
+    color: var(--white);
+  }
+  .site-nav--transparent .nav-burger span {
+    background: var(--white);
+    transition: background 0.25s;
+  }
+
+  /* Scrolled state — snaps back to opaque */
+  .site-nav--transparent.site-nav--scrolled {
+    background: var(--white);
+    border-bottom: 1px solid var(--mist);
+  }
+  .site-nav--transparent.site-nav--scrolled .nav-link {
+    color: var(--slate);
+  }
+  .site-nav--transparent.site-nav--scrolled .nav-link:hover,
+  .site-nav--transparent.site-nav--scrolled .nav-link--active {
+    color: var(--charcoal);
+  }
+  .site-nav--transparent.site-nav--scrolled .nav-burger span {
+    background: var(--charcoal);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 100%;
+  }
+
+  .nav-logo img {
+    height: 52px;
+    width: auto;
+    display: block;
+  }
+
+  nav { margin-left: auto; }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--slate);
+    border-radius: 2px;
+    transition: color 0.15s;
+  }
+  .nav-link:hover { color: var(--charcoal); }
+  .nav-link--active { color: var(--charcoal); font-weight: 600; }
+
+  .nav-cta {
+    padding: 0.55rem 1.35rem;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .nav-burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    margin-left: auto;
+  }
+  .nav-burger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--charcoal);
+    border-radius: 1px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  @media (max-width: 768px) {
+    .nav-burger { display: flex; }
+    .nav-cta { display: none; }
+    nav {
+      display: none;
+      position: absolute;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--mist);
+      padding: 1rem 0;
+    }
+    nav.open { display: block; }
+    .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
+    .nav-link { padding: 0.75rem 2rem; font-size: 1rem; }
+  }
+</style>
+
+<script is:inline>
+  var burger = document.querySelector('.nav-burger');
+  var nav = document.querySelector('.site-nav nav');
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  var siteNav = document.querySelector('.site-nav--transparent');
+  if (siteNav) {
+    function updateNav() {
+      if (window.scrollY > 60) {
+        siteNav.classList.add('site-nav--scrolled');
+      } else {
+        siteNav.classList.remove('site-nav--scrolled');
+      }
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+  }
+</script>

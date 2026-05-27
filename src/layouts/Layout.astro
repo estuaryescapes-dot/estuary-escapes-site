@@ -1,0 +1,161 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import siteData from '../content/settings/site.json';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'Estuary Escapes — Guided Fishing Charters, Darwin NT',
+  description = 'Guided barramundi fishing charters through the tidal creeks and river systems of the Top End. Harbour, Billabong and Run-off escapes with experienced guide Brian Hutchinson.',
+  ogImage = '/images/og-default.jpg',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// LocalBusiness structured data — pulled from site settings so it stays in sync
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "TouristInformationCenter"],
+  "name": "Estuary Escapes",
+  "description": "Licensed guided barramundi fishing charters through the tidal creeks, estuaries and river systems of Darwin and the Top End, Northern Territory.",
+  "url": "https://estuaryescapes.com.au",
+  "telephone": siteData.phone?.replace(/\s/g, '') || "0414292900",
+  "email": siteData.email || "sales@estuaryescapes.com.au",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": siteData.address || "PO Box 36352",
+    "addressLocality": "Darwin",
+    "addressRegion": "NT",
+    "postalCode": "0821",
+    "addressCountry": "AU"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -12.4634,
+    "longitude": 130.8456
+  },
+  "areaServed": [
+    { "@type": "Place", "name": "Darwin, Northern Territory" },
+    { "@type": "Place", "name": "Mary River, Northern Territory" },
+    { "@type": "Place", "name": "Top End, Northern Territory" }
+  ],
+  "priceRange": "$$",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "06:00",
+    "closes": "18:00"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Fishing Escapes",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Harbour Fishing Escape",
+          "url": "https://estuaryescapes.com.au/packages/harbour"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Billabong Escape",
+          "url": "https://estuaryescapes.com.au/packages/billabong"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Run-off Fishing Escape",
+          "url": "https://estuaryescapes.com.au/packages/run-off"
+        }
+      }
+    ]
+  },
+  ...(siteData.instagram && { "sameAs": [siteData.instagram, siteData.facebook].filter(Boolean) })
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Estuary Escapes" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- LocalBusiness structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+
+    <!-- Page-specific head content (schema, etc.) -->
+    <slot name="head" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=DM+Sans:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Netlify Identity -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  </head>
+
+  <body>
+    <!-- Catch Netlify Identity invite/recovery/confirmation tokens and redirect to CMS admin -->
+    <script is:inline>
+      if (window.location.hash) {
+        var hash = window.location.hash;
+        if (
+          hash.includes('invite_token=') ||
+          hash.includes('recovery_token=') ||
+          hash.includes('confirmation_token=')
+        ) {
+          window.location.href = '/admin/' + hash;
+        }
+      }
+    </script>
+
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on('init', function (user) {
+          if (!user) {
+            window.netlifyIdentity.on('login', function () {
+              document.location.href = '/admin/';
+            });
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
