@@ -175,8 +175,21 @@ import siteData from '../content/settings/site.json';
   @media (max-width: 900px) {
     .contact-layout {
       grid-template-columns: 1fr;
-      gap: 3rem;
+      gap: 2rem;
     }
     .contact-sidebar { order: -1; }
+  }
+
+  @media (max-width: 768px) {
+    /* Make the phone number really stand out on mobile */
+    .contact-detail__val a[href^="tel"] {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--water-deep);
+    }
+    /* Hide the "spots fill fast" box — mobile bar already has the CTA */
+    .contact-box--water { display: none; }
+    /* Extra bottom padding so submit button isn't hidden under the fixed bar */
+    .contact-form-col { padding-bottom: 4rem; }
   }
 </style>

@@ -1,6 +1,10 @@
 ---
+import siteData from '../content/settings/site.json';
+
 const currentPath = Astro.url.pathname;
 const isHome = currentPath === '/';
+const phoneHref = siteData.phone ? `tel:${siteData.phone.replace(/\s/g, '')}` : '/contact';
+const phoneLabel = siteData.phone || 'Get in touch';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -41,6 +45,12 @@ const links = [
     </button>
   </div>
 </header>
+
+<!-- Fixed bottom bar — mobile only, always visible as users scroll -->
+<div class="mobile-enquiry-bar">
+  <a href={phoneHref} class="mobile-enquiry-bar__phone">📞 {phoneLabel}</a>
+  <a href="/contact" class="mobile-enquiry-bar__btn">Make an Enquiry</a>
+</div>
 
 <style>
   .site-nav {
@@ -157,11 +167,57 @@ const links = [
       right: 0;
       background: var(--white);
       border-bottom: 1px solid var(--mist);
-      padding: 1rem 0;
+      padding: 0.5rem 0 1rem;
+      box-shadow: 0 4px 12px rgba(44,56,56,0.08);
     }
     nav.open { display: block; }
     .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
-    .nav-link { padding: 0.75rem 2rem; font-size: 1rem; }
+    .nav-link {
+      padding: 0.85rem 1.5rem;
+      font-size: 1rem;
+      border-bottom: 1px solid var(--mist);
+      color: var(--slate) !important; /* override transparent-nav white */
+    }
+    .nav-link:last-child { border-bottom: none; }
+  }
+
+  /* Mobile enquiry bar — hidden on desktop, fixed to bottom on mobile */
+  .mobile-enquiry-bar { display: none; }
+
+  @media (max-width: 768px) {
+    .mobile-enquiry-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: var(--charcoal);
+      padding: 0.85rem 1.25rem;
+      padding-bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .mobile-enquiry-bar__phone {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-family: var(--sans);
+      flex: 1;
+    }
+    .mobile-enquiry-bar__phone:hover { color: white; }
+    .mobile-enquiry-bar__btn {
+      background: var(--green);
+      color: white;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
   }
 </style>
 
@@ -172,6 +228,13 @@ const links = [
     burger.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       burger.setAttribute('aria-expanded', String(open));
+    });
+    // Close menu when a nav link is tapped
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 

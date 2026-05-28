@@ -233,3 +233,42 @@ section { padding: 5rem 3rem; }
 .note-box { background: var(--white); border-left: 4px solid var(--water); border-radius: 4px; padding: 1.5rem 1.75rem; margin-bottom: 2.75rem; }
 .note-box .label { color: var(--water); margin-bottom: 0.6rem; }
 .note-box p { color: var(--slate); font-size: 0.88rem; line-height: 1.72; }
+
+/* ─── MOBILE OVERRIDES ───────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  /* Fix double horizontal padding — container + section both added 3rem each side */
+  .container,
+  .container--text { padding: 0 1.25rem; }
+  section { padding: 3rem 1.25rem; }
+
+  /* Page banners — less top breathing room on small screens */
+  .page-banner {
+    padding-top: calc(var(--nav-h) + 2rem);
+    padding-bottom: 2rem;
+  }
+
+  /* Package teaser grid — single column on mobile */
+  .pkg-teaser-grid { grid-template-columns: 1fr; }
+
+  /* Package detail — stack into single column */
+  .pkg-detail { grid-template-columns: 1fr; gap: 2rem; }
+  .pkg-detail__pricing-box { position: static; }
+
+  /* Gallery — 2 columns on mobile */
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  .gallery-item img { height: 160px; }
+  .gallery-item:nth-child(4n+1) img { height: 160px; }
+
+  /* Specs grid — two columns on mobile */
+  .specs-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* About grid — single column */
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+  /* CTA sections — less padding */
+  .cta-green, .cta-water { padding: 3rem 1.25rem; }
+
+  /* Footer — space above the fixed mobile enquiry bar */
+  footer.site-footer { padding-bottom: calc(2rem + 60px); }
+}

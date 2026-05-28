@@ -10,11 +10,6 @@ const packages = pkgFiles
   .map(f => ({ ...f.frontmatter, slug: f.file.split('/').pop().replace('.md', '') }))
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
-const speciesFiles = await Astro.glob('../content/species/*.md');
-const species = speciesFiles
-  .map(f => ({ ...f.frontmatter }))
-  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-
 const faqFiles = await Astro.glob('../content/faq/*.md');
 const faqs = faqFiles
   .map(f => ({ ...f.frontmatter }))
@@ -93,30 +88,6 @@ const faqSchema = faqs.length > 0 ? {
               </div>
             </div>
           </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <hr class="rule" />
-
-  <!-- ── SPECIES ── -->
-  <section>
-    <div class="container">
-      <span class="label">What you'll be chasing</span>
-      <h2>Target Species</h2>
-      <div class="species-grid" style="margin-top:2.5rem;">
-        {species.map(sp => (
-          <div class="species-card">
-            {sp.photo
-              ? <img src={sp.photo} alt={sp.title} class="species-card__img" />
-              : <div class="species-card__img" style="display:flex;align-items:center;justify-content:center;background:var(--sky);color:var(--silver);font-size:0.8rem;">No photo yet</div>
-            }
-            <div class="species-card__body">
-              <h3>{sp.title}</h3>
-              {sp.description && <p>{sp.description}</p>}
-            </div>
-          </div>
         ))}
       </div>
     </div>
@@ -425,12 +396,15 @@ const faqSchema = faqs.length > 0 ? {
     .faq-layout { grid-template-columns: 1fr; gap: 2rem; }
   }
   @media (max-width: 768px) {
-    .hero { min-height: 75vh; }
+    .hero { min-height: 85vh; padding-bottom: 5rem; }
     .hero__logo { height: 110px; }
+    .hero__content h1 { font-size: 2.2rem; }
+    .hero__content p { font-size: 0.98rem; }
     .hero__btns { flex-direction: column; gap: 0.65rem; }
+    .hero__btns .btn { text-align: center; }
     .about-strip { grid-template-columns: 1fr; gap: 2rem; }
     .about-strip__img { display: none; }
-    .pkg-teaser-grid { grid-template-columns: 1fr; }
-    .species-grid { grid-template-columns: 1fr; }
+    /* Extra bottom padding so fixed mobile bar doesn't cover the last CTA */
+    .cta-green { padding-bottom: calc(3rem + 70px); }
   }
 </style>
