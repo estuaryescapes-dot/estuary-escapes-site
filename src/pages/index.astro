@@ -396,12 +396,40 @@ const faqSchema = faqs.length > 0 ? {
     .faq-layout { grid-template-columns: 1fr; gap: 2rem; }
   }
   @media (max-width: 768px) {
-    .hero { min-height: 85vh; padding-bottom: 5rem; }
-    .hero__logo { height: 110px; }
-    .hero__content h1 { font-size: 2.2rem; }
-    .hero__content p { font-size: 0.98rem; }
+    /* Switch hero to a vertical stack — logo then content, no absolute positioning */
+    .hero {
+      min-height: 90vh;
+      align-items: stretch;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 0;
+    }
+    .hero__brand {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      display: flex;
+      justify-content: center;
+      padding-top: calc(var(--nav-h) + 2rem);
+      padding-bottom: 1.5rem;
+      pointer-events: none;
+    }
+    .hero__logo { height: 90px; pointer-events: auto; }
+    .hero__content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 1rem;
+      padding-bottom: calc(5rem + 60px); /* clear the fixed mobile bar */
+      text-align: left;
+    }
+    .hero__content h1 { font-size: 2.1rem; }
+    .hero__content p { font-size: 0.98rem; margin-bottom: 1.75rem; }
     .hero__btns { flex-direction: column; gap: 0.65rem; }
     .hero__btns .btn { text-align: center; }
+    .hero__note { margin-top: 1.25rem; }
     .about-strip { grid-template-columns: 1fr; gap: 2rem; }
     .about-strip__img { display: none; }
     /* Extra bottom padding so fixed mobile bar doesn't cover the last CTA */
