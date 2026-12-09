@@ -1,5 +1,5 @@
 ---
-question: "How many people can come on a charter?"
-answer: "The boat comfortably accommodates groups of up to four anglers, with four padded swivel seats and plenty of deck space. Smaller groups — couples, solo anglers, or pairs — are just as welcome and often get even more one-on-one attention from Brian. Corporate and larger groups should get in touch to discuss options."
+question: "How many people per trip?"
+answer: "I keep trips small and personal — 1 to 4 guests. This is owner-operated, not a big commercial operation, so you get genuine one-on-one attention. Got a larger group? Get in touch and I'll sort out pricing."
 order: 4
 ---

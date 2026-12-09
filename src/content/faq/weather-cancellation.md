@@ -1,5 +1,5 @@
 ---
-question: "What happens if the weather is bad on the day?"
-answer: "Safety is always the first priority. If conditions are genuinely unsafe — severe weather, dangerous seas, or lightning — Brian will contact you as early as possible to reschedule or offer a refund. The Top End dry season is generally very reliable, with calm mornings and consistent weather. The wet season and run-off can bring afternoon storms, but these are usually predictable and Brian plans the day around them."
-order: 6
+question: "What happens if the weather turns bad?"
+answer: "Safety always comes first. Cancellations and delays due to weather are at the guide's discretion, and you'll be told as early as possible. We can't run trips when the Bureau of Meteorology has issued a strong wind or tropical cyclone warning. For extended trips, weather-related cancellations aren't refunded, which is why travel insurance is a condition of booking — see our Terms & Conditions for the full details."
+order: 8
 ---

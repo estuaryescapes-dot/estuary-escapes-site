@@ -1,64 +1,74 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const galleryFiles = await Astro.glob('../content/gallery/*.md');
-const gallery = galleryFiles
-  .map(f => ({ ...f.frontmatter }))
-  .filter(item => item.photo && !item.draft)
-  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+import { gallery, videos } from '../lib/content.js';
 ---
 
 <Layout
-  title="Gallery — Barramundi Fishing Darwin | Estuary Escapes"
-  description="Photos from the water — barramundi, jewfish, tidal creeks, and the Top End at its best. Guided fishing charters with Estuary Escapes, Darwin NT."
+  title="Gallery — Barramundi Fishing Darwin & the Top End | Estuary Escapes"
+  description="Photos and video from the water — barramundi, crocs, birdlife and Top End country. Guided fishing charters with Estuary Escapes, Darwin NT."
 >
-
-  <div class="page-banner">
-    <div class="container--text">
-      <span class="label">From the water</span>
-      <h1>Gallery</h1>
-      <p>A look at life on the water — fish, landscapes, and the moments in between.</p>
-    </div>
-  </div>
-
-  <section>
+  <header class="page-hero" style="--hero-img: url('/images/photos/catch-3158.webp')">
     <div class="container">
-      {gallery.length > 0
-        ? (
-          <div class="gallery-grid">
-            {gallery.map(item => (
-              <figure class="gallery-item">
-                <img src={item.photo} alt={item.caption || 'Estuary Escapes'} loading="lazy" />
-              </figure>
-            ))}
-          </div>
-        )
-        : (
-          <div class="gallery-empty">
-            <p>Photos will appear here once Brian adds them through the admin panel.</p>
-            <p style="margin-top:0.5rem;font-size:0.85rem;">
-              In the meantime, check out <a href="/" style="color:var(--water);">Instagram</a> for the latest from the water.
-            </p>
-          </div>
-        )
-      }
+      <p class="crumbs"><a href="/">Home</a> / Gallery</p>
+      <span class="eyebrow">Life on the Water</span>
+      <h1>Gallery</h1>
+      <p>The fish, the country, and the moments in between.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      {videos.length > 0 && (
+        <div class="gallery-videos">
+          {videos.map((v) => (
+            <figure class="gv">
+              <video src={v.video} poster={v.poster} muted loop playsinline controls preload="none" aria-label={v.title}></video>
+              <figcaption>{v.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+
+      <div class="gallery-grid">
+        {gallery.map((item) => (
+          <figure class="gi">
+            <img src={item.photo} alt={item.caption || 'Estuary Escapes'} loading="lazy" />
+            {item.caption && <figcaption>{item.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+
+      <p class="gallery-cta"><a href="/#contact" class="btn btn--primary">Plan your own escape →</a></p>
     </div>
   </section>
-
 </Layout>
 
 <style>
-  .gallery-empty {
-    text-align: center;
-    padding: 5rem 0;
-    color: var(--slate);
-    font-size: 0.98rem;
-  }
+  .gallery-videos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 0.75rem; }
+  .gv { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 4; background: var(--primary-dark); }
+  .gv video { width: 100%; height: 100%; object-fit: cover; }
+  .gv figcaption { position: absolute; top: 0; left: 0; right: 0; padding: 0.75rem 1rem 2rem; background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent); color: var(--white); font-weight: 600; font-size: 0.9rem; pointer-events: none; }
 
-  @media (max-width: 768px) {
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { columns: 3; column-gap: 0.75rem; }
+  .gi { position: relative; break-inside: avoid; margin-bottom: 0.75rem; border-radius: var(--radius); overflow: hidden; }
+  .gi img { width: 100%; height: auto; }
+  .gi figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 2rem 0.9rem 0.7rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.82rem;
+  }
+  .gallery-cta { text-align: center; margin-top: 2.5rem; }
+
+  @media (max-width: 960px) {
+    .gallery-videos { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { columns: 2; }
   }
   @media (max-width: 480px) {
-    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-grid { column-gap: 0.5rem; }
+    .gi { margin-bottom: 0.5rem; }
+    .gi figcaption { font-size: 0.72rem; padding: 1.5rem 0.6rem 0.5rem; }
   }
 </style>

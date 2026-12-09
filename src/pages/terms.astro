@@ -1,38 +1,59 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { page } from '../lib/content.js';
 
-const termsRaw = await Astro.glob('../content/pages/terms.md');
-const terms = termsRaw[0];
-const fm = terms?.frontmatter ?? {};
+const terms = page('terms');
+const Body = terms.Content;
+// "On this page" links are built from the Heading 2s Brian writes in the CMS
+const sections = terms.getHeadings ? terms.getHeadings().filter((h) => h.depth === 2) : [];
 ---
 
 <Layout
-  title="Terms & Conditions — Estuary Escapes"
-  description="Terms and conditions for Estuary Escapes guided fishing charters."
+  title={terms.seo_title || 'Terms & Conditions | Estuary Escapes Fishing Charters'}
+  description={terms.seo_description || 'Booking terms for Estuary Escapes fishing charters.'}
 >
-
-  <div class="page-banner">
-    <div class="container--text">
-      <span class="label">Legal</span>
-      <h1>{fm.title || 'Terms & Conditions'}</h1>
+  <header class="page-hero">
+    <div class="container">
+      <p class="crumbs"><a href="/">Home</a> / Terms &amp; Conditions</p>
+      {terms.eyebrow && <span class="eyebrow">{terms.eyebrow}</span>}
+      <h1>{terms.heading || 'Terms & Conditions'}</h1>
+      <p>Estuary Escapes Fishing Charters · Darwin, Northern Territory</p>
     </div>
-  </div>
+  </header>
 
-  <section>
-    <div class="container--text">
-      {terms?.Content
-        ? (
-          <div class="prose">
-            <terms.Content />
-          </div>
-        )
-        : (
-          <div class="prose">
-            <p>Terms and conditions will appear here. Brian can update these via the CMS admin panel.</p>
-          </div>
-        )
-      }
+  <section class="section">
+    <div class="container terms">
+      {sections.length > 0 && (
+        <nav class="card card--plain terms__toc" aria-label="On this page">
+          <p class="terms__toc-label">On this page</p>
+          <ul>{sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ul>
+        </nav>
+      )}
+      <div class="prose terms__body">
+        {Body ? <Body /> : <p>Terms and conditions will appear here.</p>}
+        <div class="card terms__cta">
+          <p>Questions about any of this? Just ask — happy to talk it through.</p>
+          <a href="/#contact" class="btn btn--primary">Get in Touch</a>
+        </div>
+      </div>
     </div>
   </section>
-
 </Layout>
+
+<style>
+  .terms { display: grid; grid-template-columns: 15rem 1fr; gap: 3.5rem; align-items: start; }
+  .terms__toc { position: sticky; top: calc(var(--nav-h) + 1.5rem); padding: 1.25rem 1.4rem; }
+  .terms__toc-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); margin-bottom: 0.75rem; }
+  .terms__toc ul { display: flex; flex-direction: column; gap: 0.5rem; }
+  .terms__toc a { font-size: 0.92rem; color: var(--mist); }
+  .terms__toc a:hover { color: var(--white); }
+  .terms__body { max-width: 46rem; }
+  .terms__body :global(h2:first-child) { margin-top: 0; }
+  .terms__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 3rem !important; }
+  .terms__cta p { margin: 0; }
+
+  @media (max-width: 860px) {
+    .terms { grid-template-columns: 1fr; gap: 2rem; }
+    .terms__toc { position: static; }
+  }
+</style>

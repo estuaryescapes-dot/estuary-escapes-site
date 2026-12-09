@@ -1,0 +1,91 @@
+---
+// Netlify Forms enquiry form. Submissions appear in Netlify → Forms and can be
+// emailed to Brian (Forms → Form notifications). The trip list comes from the
+// CMS, so new trips appear here automatically.
+import { trips } from '../lib/content.js';
+---
+
+<form
+  name="enquiry"
+  method="POST"
+  action="/thanks"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  class="enquiry-form"
+>
+  <input type="hidden" name="form-name" value="enquiry" />
+  <p class="visually-hidden">
+    <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="enquiry-form__row">
+    <div class="field">
+      <label for="f-name">Your Name *</label>
+      <input id="f-name" name="name" class="input" required autocomplete="name" placeholder="e.g. John Smith" />
+    </div>
+    <div class="field">
+      <label for="f-email">Email Address *</label>
+      <input id="f-email" name="email" type="email" class="input" required autocomplete="email" placeholder="you@example.com" />
+    </div>
+  </div>
+
+  <div class="enquiry-form__row">
+    <div class="field">
+      <label for="f-phone">Phone Number</label>
+      <input id="f-phone" name="phone" type="tel" class="input" autocomplete="tel" placeholder="04XX XXX XXX" />
+    </div>
+    <div class="field">
+      <label for="f-trip">Trip Type</label>
+      <select id="f-trip" name="trip" class="input">
+        <option value="">Select a trip…</option>
+        {trips.map((t) => <option value={t.slug}>{t.title}</option>)}
+        <option value="not-sure">Not sure yet</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="enquiry-form__row">
+    <div class="field">
+      <label for="f-group">Group Size</label>
+      <select id="f-group" name="group" class="input">
+        <option value="">How many in your group?</option>
+        <option value="1">Just me</option>
+        <option value="2">2 people</option>
+        <option value="3">3 people</option>
+        <option value="4">4 people</option>
+        <option value="5+">5+ people (larger group)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-dates">Preferred Dates</label>
+      <input id="f-dates" name="dates" class="input" placeholder="e.g. mid-June, or flexible" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="f-message">Message</label>
+    <textarea id="f-message" name="message" class="input" rows="5" placeholder="Tell me about your ideal trip — species you're after, experience level, any questions…"></textarea>
+  </div>
+
+  <button type="submit" class="btn btn--primary enquiry-form__submit">Send My Enquiry</button>
+</form>
+
+<style>
+  .enquiry-form { display: flex; flex-direction: column; gap: 1.1rem; }
+  .enquiry-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  .enquiry-form__submit { width: 100%; padding: 1rem; font-size: 1.05rem; margin-top: 0.25rem; }
+  @media (max-width: 600px) {
+    .enquiry-form__row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script is:inline>
+  // Pre-select the trip when arriving from an "Enquire About This Trip" button (/?trip=slug#contact)
+  (function () {
+    var trip = new URLSearchParams(window.location.search).get('trip');
+    var select = document.getElementById('f-trip');
+    if (trip && select && select.querySelector('option[value="' + trip.replace(/[^a-z0-9-]/gi, '') + '"]')) {
+      select.value = trip;
+    }
+  })();
+</script>

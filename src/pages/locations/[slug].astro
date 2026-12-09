@@ -1,0 +1,99 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { locations, fishingTrips } from '../../lib/content.js';
+
+export function getStaticPaths() {
+  return locations.map((loc) => ({ params: { slug: loc.slug }, props: { loc } }));
+}
+
+const { loc } = Astro.props;
+const Body = loc.Content;
+const others = locations.filter((l) => l.slug !== loc.slug);
+
+const title = loc.seo_title || `${loc.title} Fishing Charters — Darwin & Top End | Estuary Escapes`;
+const description = loc.seo_description || loc.description;
+
+const placeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: loc.title,
+  description: loc.description,
+  url: `https://estuaryescapes.com.au/locations/${loc.slug}`,
+  ...(loc.photo && { image: `https://estuaryescapes.com.au${loc.photo}` }),
+  containedInPlace: { '@type': 'Place', name: 'Northern Territory, Australia' },
+};
+---
+
+<Layout title={title} description={description} ogImage={loc.photo || undefined}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(placeSchema)} />
+
+  <header class="page-hero" style={loc.photo ? `--hero-img: url('${loc.photo}')` : ''}>
+    <div class="container">
+      <p class="crumbs"><a href="/">Home</a> / <a href="/#locations">Locations</a> / {loc.title}</p>
+      {loc.tagline && <span class="eyebrow">{`${loc.icon ? loc.icon + '  ' : ''}${loc.tagline}`}</span>}
+      <h1>{loc.title}</h1>
+      <p>{loc.description}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container loc-layout">
+      <div>
+        {Body && <div class="prose"><Body /></div>}
+        {loc.photo && <img src={loc.photo} alt={loc.title} class="loc-photo" loading="lazy" />}
+      </div>
+
+      <aside class="card loc-aside">
+        <h2>Fish {loc.title} with Brian</h2>
+        <p>Owner-operated, small groups of 1–4, all gear included. Tell Brian when you're coming and what you're after, and he'll recommend the right trip.</p>
+        <ul class="ticks">
+          {fishingTrips.map((t) => <li><a href={`/trips/${t.slug}`}>{t.title}</a> <span class="muted">· {t.duration}</span></li>)}
+        </ul>
+        <a href="/#contact" class="btn btn--primary">Make an Enquiry</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <header class="section-head">
+        <span class="eyebrow">Where We Fish</span>
+        <h2>More Top End locations</h2>
+      </header>
+      <ul class="loc-links">
+        {others.map((l) => (
+          <li>
+            <a href={`/locations/${l.slug}`} class="card card--plain">
+              <span aria-hidden="true">{l.icon}</span>
+              <strong>{l.title}</strong>
+              <small>{l.tagline}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .loc-layout { display: grid; grid-template-columns: 1fr 22rem; gap: 3.5rem; align-items: start; }
+  .loc-photo { width: 100%; border-radius: var(--radius); margin-top: 2rem; max-height: 28rem; object-fit: cover; }
+  .loc-aside { position: sticky; top: calc(var(--nav-h) + 1.5rem); display: flex; flex-direction: column; gap: 1rem; }
+  .loc-aside h2 { font-size: 1.5rem; }
+  .loc-aside p { font-size: 0.95rem; }
+  .loc-aside a:not(.btn) { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+  .muted { color: rgba(202, 212, 216, 0.7); font-size: 0.88rem; }
+
+  .loc-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .loc-links a { display: flex; flex-direction: column; gap: 0.3rem; height: 100%; padding: 1.25rem; }
+  .loc-links a:hover { border-color: var(--primary); }
+  .loc-links span { font-size: 1.6rem; }
+  .loc-links strong { font-family: var(--serif); font-size: 1.15rem; color: var(--white); }
+  .loc-links small { color: var(--primary-light); font-size: 0.85rem; }
+
+  @media (max-width: 960px) {
+    .loc-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .loc-aside { position: static; }
+    .loc-links { grid-template-columns: 1fr 1fr; }
+  }
+</style>

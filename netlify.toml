@@ -10,6 +10,37 @@
   to = "/admin/"
   status = 301
 
+# Old page URLs → new locations (keeps old links and Google results working)
+[[redirects]]
+  from = "/packages/harbour"
+  to = "/locations/darwin-harbour"
+  status = 301
+
+[[redirects]]
+  from = "/packages/billabong"
+  to = "/locations/corroboree-billabong"
+  status = 301
+
+[[redirects]]
+  from = "/packages/run-off"
+  to = "/trips/multi-day-escape"
+  status = 301
+
+[[redirects]]
+  from = "/packages/*"
+  to = "/#trips"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/#about"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/#contact"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -20,4 +51,9 @@
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

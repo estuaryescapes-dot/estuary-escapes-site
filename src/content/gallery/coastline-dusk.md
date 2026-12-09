@@ -1,5 +1,6 @@
 ---
 caption: "Darwin coastline at dusk"
 photo: "/images/gallery/coastline-dusk.webp"
-order: 18
+order: 28
+featured: false
 ---

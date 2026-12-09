@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, telHref, trips } from '../lib/content.js';
+---
+
+<Layout title="Thanks — Enquiry Sent | Estuary Escapes" description="Your enquiry has been sent to Estuary Escapes.">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="page-hero thanks">
+    <div class="container--narrow">
+      <img src="/images/logo-badge.webp" alt="" class="thanks__logo" width="463" height="505" />
+      <span class="eyebrow">Enquiry sent</span>
+      <h1>Thanks — I'll be in touch soon.</h1>
+      <p>Your message is on its way. I usually reply the same day. If it's urgent, give me a call.</p>
+      <div class="thanks__btns">
+        {site.phone && <a href={telHref(site.phone)} class="btn btn--primary">Call {site.phone}</a>}
+        <a href="/" class="btn btn--outline">Back to home</a>
+      </div>
+      <p class="thanks__more">While you wait: <a href="/gallery">see the gallery</a> or read about the <a href={`/trips/${trips[0]?.slug ?? ''}`}>trips</a>.</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .thanks { text-align: center; min-height: 80vh; display: flex; align-items: center; }
+  .thanks p { margin-left: auto; margin-right: auto; }
+  .thanks__logo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--white); margin: 0 auto 1.5rem; }
+  .thanks__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+  .thanks__more { font-size: 0.92rem; margin-top: 2rem !important; }
+  .thanks__more a { color: var(--primary-light); text-decoration: underline; }
+</style>

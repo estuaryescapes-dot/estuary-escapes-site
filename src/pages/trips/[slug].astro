@@ -1,0 +1,147 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TripCard from '../../components/TripCard.astro';
+import { trips, locations, site, telHref } from '../../lib/content.js';
+
+export function getStaticPaths() {
+  return trips.map((trip) => ({ params: { slug: trip.slug }, props: { trip } }));
+}
+
+const { trip } = Astro.props;
+const Body = trip.Content;
+const others = trips.filter((t) => t.slug !== trip.slug && t.category === trip.category).slice(0, 2);
+const kind = trip.category === 'crabbing' ? 'Mud Crabbing' : 'Fishing';
+
+const title = trip.seo_title || `${trip.title} — ${kind} Charter Darwin | Estuary Escapes`;
+const description = trip.seo_description || trip.description;
+
+const tripSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  name: `${trip.title} — Estuary Escapes`,
+  description: trip.description,
+  url: `https://estuaryescapes.com.au/trips/${trip.slug}`,
+  touristType: trip.category === 'crabbing' ? 'Mud crabbing' : 'Recreational fishing',
+  ...(trip.photo && { image: `https://estuaryescapes.com.au${trip.photo}` }),
+  provider: { '@type': 'LocalBusiness', name: 'Estuary Escapes Fishing Charters', url: 'https://estuaryescapes.com.au' },
+};
+---
+
+<Layout title={title} description={description} ogImage={trip.photo || undefined}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(tripSchema)} />
+
+  <header class="page-hero" style={trip.photo ? `--hero-img: url('${trip.photo}')` : ''}>
+    <div class="container">
+      <p class="crumbs"><a href="/">Home</a> / <a href="/#trips">Trips</a> / {trip.title}</p>
+      {trip.tagline && <span class="eyebrow">{trip.tagline}</span>}
+      <h1>{trip.title}</h1>
+      <p>{trip.description}</p>
+      <p class="trip-facts">
+        {trip.duration && <span>{`⏱  ${trip.duration}`}</span>}
+        {trip.guests && <span>{`👥  ${trip.guests}`}</span>}
+        {trip.badge && <span class="trip-facts__badge">{trip.badge}</span>}
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container trip-layout">
+      <div class="trip-main">
+        {Body && <div class="prose"><Body /></div>}
+
+        {trip.includes?.length > 0 && (
+          <div class="trip-block">
+            <h2>What's included</h2>
+            <ul class="ticks">{trip.includes.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        )}
+
+        {trip.what_to_bring?.length > 0 && (
+          <div class="trip-block">
+            <h2>What to bring</h2>
+            <ul class="ticks">{trip.what_to_bring.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        )}
+
+        <div class="trip-block">
+          <h2>Where we go</h2>
+          <p>We fish right across the Top End, from Darwin Harbour to the Mary River. Which spots suit depends on the length of your trip, the tides and the season — Brian will recommend the best option when you get in touch.</p>
+          <ul class="loc-chips">
+            {locations.map((l) => <li><a href={`/locations/${l.slug}`}>{`${l.icon ? l.icon + '  ' : ''}${l.title}`}</a></li>)}
+          </ul>
+        </div>
+      </div>
+
+      <aside class="card trip-aside">
+        <p class="trip-aside__label">Pricing</p>
+        <p class="trip-aside__price">{trip.pricing || 'Enquire for pricing'}</p>
+        <ul class="trip-aside__facts">
+          {trip.duration && <li><span>Duration</span>{trip.duration}</li>}
+          {trip.guests && <li><span>Group size</span>{trip.guests}</li>}
+        </ul>
+        <a href={`/?trip=${trip.slug}#contact`} class="btn btn--primary">Enquire About This Trip</a>
+        {site.phone && <a href={telHref(site.phone)} class="btn btn--outline">Call {site.phone}</a>}
+        <p class="trip-aside__note">Small groups of 1–4, guided personally by Brian on every trip.</p>
+      </aside>
+    </div>
+  </section>
+
+  {others.length > 0 && (
+    <section class="section section--alt">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow">Other options</span>
+          <h2>You might also like</h2>
+        </header>
+        <div class="other-grid">
+          {others.map((t) => <TripCard trip={t} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .trip-facts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem !important; }
+  .trip-facts span {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.9rem;
+  }
+  .trip-facts .trip-facts__badge { background: var(--primary); border-color: var(--primary); color: var(--white); font-weight: 600; }
+
+  .trip-layout { display: grid; grid-template-columns: 1fr 22rem; gap: 3.5rem; align-items: start; }
+  .trip-main { display: flex; flex-direction: column; gap: 2.75rem; }
+  .trip-block h2 { font-size: 1.6rem; margin-bottom: 1.1rem; }
+  .trip-block > p { margin-bottom: 1.1rem; }
+
+  .loc-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .loc-chips a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(106, 146, 165, 0.4);
+    background: rgba(106, 146, 165, 0.12);
+    font-size: 0.92rem;
+    color: var(--white);
+  }
+  .loc-chips a:hover { border-color: var(--primary); }
+
+  .trip-aside { position: sticky; top: calc(var(--nav-h) + 1.5rem); display: flex; flex-direction: column; gap: 0.9rem; }
+  .trip-aside__label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary-light); }
+  .trip-aside__price { font-family: var(--serif); font-size: 1.6rem; color: var(--white); line-height: 1.3; margin-top: -0.4rem; }
+  .trip-aside__facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0.75rem 0; display: flex; flex-direction: column; gap: 0.4rem; }
+  .trip-aside__facts li { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.95rem; color: var(--white); }
+  .trip-aside__facts span { color: var(--mist); }
+  .trip-aside__note { font-size: 0.85rem; text-align: center; }
+
+  .other-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 52rem; margin: 0 auto; }
+
+  @media (max-width: 960px) {
+    .trip-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .trip-aside { position: static; order: -1; }
+    .other-grid { grid-template-columns: 1fr; max-width: 34rem; gap: 2rem; }
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import siteData from '../content/settings/site.json';
+import { site, trips, locations } from '../lib/content.js';
 import '../styles/global.css';
 
 interface Props {
@@ -11,87 +11,60 @@ interface Props {
 }
 
 const {
-  title = 'Estuary Escapes — Guided Fishing Charters, Darwin NT',
-  description = 'Guided barramundi fishing charters through the tidal creeks and river systems of the Top End. Harbour, Billabong and Run-off escapes with experienced guide Brian Hutchinson.',
+  title = 'Estuary Escapes — Barramundi Fishing Charters, Darwin NT',
+  description = 'Owner-operated barramundi fishing charters and mud crabbing tours in Darwin and the Top End, guided personally by Brian Hutchinson.',
   ogImage = '/images/og-default.jpg',
 } = Astro.props;
 
+const siteUrl = 'https://estuaryescapes.com.au';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const sameAs = [site.facebook, site.instagram, site.threads].filter(Boolean);
 
-// LocalBusiness structured data — pulled from site settings so it stays in sync
+// LocalBusiness structured data — built from CMS content so it stays in sync
 const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "TouristInformationCenter"],
-  "name": "Estuary Escapes",
-  "description": "Licensed guided barramundi fishing charters through the tidal creeks, estuaries and river systems of Darwin and the Top End, Northern Territory.",
-  "url": "https://estuaryescapes.com.au",
-  "telephone": siteData.phone?.replace(/\s/g, '') || "0414292900",
-  "email": siteData.email || "sales@estuaryescapes.com.au",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": siteData.address || "PO Box 36352",
-    "addressLocality": "Darwin",
-    "addressRegion": "NT",
-    "postalCode": "0821",
-    "addressCountry": "AU"
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'TravelAgency'],
+  name: 'Estuary Escapes Fishing Charters',
+  description: 'Owner-operated guided barramundi fishing charters and mud crabbing tours in Darwin and the Top End, Northern Territory.',
+  url: siteUrl,
+  logo: `${siteUrl}/images/logo-badge.webp`,
+  image: `${siteUrl}/images/og-default.jpg`,
+  telephone: site.phone ? site.phone.replace(/\s/g, '') : undefined,
+  email: site.email || undefined,
+  founder: { '@type': 'Person', name: 'Brian Hutchinson' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Darwin',
+    addressRegion: 'NT',
+    postalCode: '0821',
+    addressCountry: 'AU',
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": -12.4634,
-    "longitude": 130.8456
-  },
-  "areaServed": [
-    { "@type": "Place", "name": "Darwin, Northern Territory" },
-    { "@type": "Place", "name": "Mary River, Northern Territory" },
-    { "@type": "Place", "name": "Top End, Northern Territory" }
+  geo: { '@type': 'GeoCoordinates', latitude: -12.4634, longitude: 130.8456 },
+  areaServed: [
+    { '@type': 'Place', name: 'Darwin, Northern Territory' },
+    { '@type': 'Place', name: 'Top End, Northern Territory' },
+    ...locations.map((l) => ({ '@type': 'Place', name: `${l.title}, Northern Territory` })),
   ],
-  "priceRange": "$$",
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-    "opens": "06:00",
-    "closes": "18:00"
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Fishing & Crabbing Escapes',
+    itemListElement: trips.map((t) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: t.title, url: `${siteUrl}/trips/${t.slug}` },
+    })),
   },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Fishing Escapes",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Harbour Fishing Escape",
-          "url": "https://estuaryescapes.com.au/packages/harbour"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Billabong Escape",
-          "url": "https://estuaryescapes.com.au/packages/billabong"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Run-off Fishing Escape",
-          "url": "https://estuaryescapes.com.au/packages/run-off"
-        }
-      }
-    ]
-  },
-  ...(siteData.instagram && { "sameAs": [siteData.instagram, siteData.facebook].filter(Boolean) })
+  ...(sameAs.length && { sameAs }),
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#23404c" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="canonical" href={canonicalURL} />
 
     <title>{title}</title>
@@ -117,7 +90,7 @@ const localBusinessSchema = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=DM+Sans:wght@300;400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Open+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 

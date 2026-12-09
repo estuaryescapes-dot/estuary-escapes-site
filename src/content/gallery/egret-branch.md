@@ -1,5 +1,6 @@
 ---
 caption: "White ibis — Darwin waterways"
 photo: "/images/gallery/egret-branch.webp"
-order: 15
+order: 25
+featured: false
 ---

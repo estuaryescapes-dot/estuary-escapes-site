@@ -1,5 +1,6 @@
 ---
 caption: "Black-necked stork — floodplain"
 photo: "/images/gallery/jabiru-standing.webp"
-order: 9
+order: 19
+featured: false
 ---

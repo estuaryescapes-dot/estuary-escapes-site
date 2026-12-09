@@ -1,0 +1,78 @@
+---
+// One trip card, matching the Sintra layout: tagline, title, duration/guests,
+// description, "Includes" ticks, enquiry button. A badge (e.g. "Most Popular")
+// highlights the card — Brian sets or clears it in the CMS.
+const { trip } = Astro.props;
+const featured = Boolean(trip.badge);
+---
+
+<article class:list={['card', 'trip-card', { 'card--featured': featured }]}>
+  {featured && <span class="badge">{trip.badge}</span>}
+
+  {trip.tagline && <p class="trip-card__tagline">{trip.tagline}</p>}
+  <h3><a href={`/trips/${trip.slug}`}>{trip.title}</a></h3>
+
+  <p class="trip-card__meta">
+    {trip.duration && (
+      <span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        {trip.duration}
+      </span>
+    )}
+    {trip.guests && (
+      <span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        {trip.guests}
+      </span>
+    )}
+  </p>
+
+  <p class="trip-card__desc">{trip.description}</p>
+
+  {trip.includes?.length > 0 && (
+    <div>
+      <p class="trip-card__label">Includes</p>
+      <ul class="ticks">
+        {trip.includes.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  )}
+
+  <p class="trip-card__price">{trip.pricing || 'Enquire for pricing'}</p>
+
+  <div class="trip-card__actions">
+    <a href={`/?trip=${trip.slug}#contact`} class="btn btn--ghost">Enquire About This Trip →</a>
+    <a href={`/trips/${trip.slug}`} class="trip-card__more">Trip details</a>
+  </div>
+</article>
+
+<style>
+  .trip-card { display: flex; flex-direction: column; gap: 1rem; }
+  .trip-card__tagline {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--primary-light);
+  }
+  .card--featured .trip-card__tagline { margin-top: 0.4rem; }
+  .trip-card h3 { margin-top: -0.4rem; }
+  .trip-card h3 a:hover { color: var(--primary-light); }
+  .trip-card__meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.9rem; color: var(--mist); }
+  .trip-card__meta span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .trip-card__meta svg { color: var(--primary); }
+  .trip-card__desc { font-size: 0.95rem; line-height: 1.7; }
+  .trip-card__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: 0.6rem;
+  }
+  .trip-card .ticks li { font-size: 0.93rem; }
+  .trip-card__price { margin-top: auto; padding-top: 0.5rem; font-weight: 600; color: var(--white); }
+  .trip-card__actions { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+  .trip-card__more { font-size: 0.88rem; color: var(--primary-light); text-decoration: underline; text-underline-offset: 3px; }
+  .trip-card__more:hover { color: var(--white); }
+</style>

@@ -1,153 +1,76 @@
 ---
-import siteData from '../content/settings/site.json';
+import Social from './Social.astro';
+import { site, trips, telHref } from '../lib/content.js';
 ---
 
 <footer class="site-footer">
-  <div class="footer-inner container">
-
+  <div class="container footer-grid">
     <div class="footer-brand">
-      <img src="/images/logo.webp" alt="Estuary Escapes" height="42" class="footer-logo" />
-      <p>Guided fishing charters through the tidal creeks and river systems of the Top End. Darwin, Northern Territory.</p>
+      <a href="/" class="footer-logo">
+        <img src="/images/logo-badge.webp" alt="" width="463" height="505" loading="lazy" />
+        <span>
+          <strong>Estuary Escapes</strong>
+          <small>Fishing Charters · Darwin, NT</small>
+        </span>
+      </a>
+      <Social />
     </div>
 
-    <nav class="footer-nav" aria-label="Footer navigation">
-      <p class="footer-nav__heading">Pages</p>
+    <nav aria-label="Trips">
+      <p class="footer-heading">Trips</p>
       <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/packages">Packages</a></li>
-        <li><a href="/gallery">Gallery</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/contact">Contact</a></li>
+        {trips.map((t) => <li><a href={`/trips/${t.slug}`}>{t.title}</a></li>)}
       </ul>
     </nav>
 
-    <div class="footer-contact">
-      <p class="footer-nav__heading">Get in touch</p>
-      {siteData.phone && (
-        <p><a href={`tel:${siteData.phone.replace(/\s/g, '')}`}>{siteData.phone}</a></p>
-      )}
-      {siteData.email && (
-        <p><a href={`mailto:${siteData.email}`}>{siteData.email}</a></p>
-      )}
-      {siteData.address && (
-        <p class="footer-address">{siteData.address}</p>
-      )}
-      <div class="footer-social">
-        {siteData.instagram && (
-          <a href={siteData.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
-        )}
-        {siteData.facebook && (
-          <a href={siteData.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
-        )}
-      </div>
-    </div>
+    <nav aria-label="Explore">
+      <p class="footer-heading">Explore</p>
+      <ul>
+        <li><a href="/#locations">Locations</a></li>
+        <li><a href="/#about">About Brian</a></li>
+        <li><a href="/#boat">The Boat</a></li>
+        <li><a href="/gallery">Gallery</a></li>
+        <li><a href="/terms">Terms &amp; Conditions</a></li>
+      </ul>
+    </nav>
 
+    <div>
+      <p class="footer-heading">Get in touch</p>
+      <ul>
+        {site.phone && <li><a href={telHref(site.phone)}>{site.phone}</a></li>}
+        {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
+        {site.based_in && <li class="muted">{site.based_in}</li>}
+      </ul>
+    </div>
   </div>
 
-  <div class="footer-bottom container">
-    <p>&copy; {new Date().getFullYear()} Estuary Escapes. All rights reserved.</p>
+  <div class="container footer-bottom">
+    <p>&copy; {new Date().getFullYear()} Estuary Escapes Fishing Charters. All rights reserved.</p>
     <a href="/terms">Terms &amp; Conditions</a>
   </div>
 </footer>
 
 <style>
-  .site-footer {
-    background: var(--charcoal);
-    color: rgba(255,255,255,0.65);
-    padding-top: 4rem;
-    padding-bottom: 2rem;
-    margin-top: 0;
-  }
+  .site-footer { background: var(--bg-darkest); border-top: 1px solid var(--line); padding: 3.5rem 0 2rem; font-size: 0.92rem; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+  .footer-logo { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem; }
+  .footer-logo img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: var(--white); }
+  .footer-logo strong { display: block; font-family: var(--serif); font-size: 1.2rem; color: var(--white); }
+  .footer-logo small { color: var(--primary-light); font-size: 0.82rem; }
+  .footer-heading { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--primary); margin-bottom: 0.9rem; }
+  .site-footer ul { display: flex; flex-direction: column; gap: 0.5rem; }
+  .site-footer li a { color: var(--mist); transition: color 0.15s; word-break: break-word; }
+  .site-footer li a:hover { color: var(--white); }
+  .muted { color: rgba(202, 212, 216, 0.6); }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; color: rgba(202, 212, 216, 0.5); font-size: 0.82rem; }
+  .footer-bottom a:hover { color: var(--white); }
 
-  .footer-inner {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1.5fr;
-    gap: 4rem;
-    padding-bottom: 3rem;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+  @media (max-width: 860px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
   }
-
-  .footer-logo {
-    height: 36px;
-    width: auto;
-    margin-bottom: 1.25rem;
-    opacity: 0.9;
-  }
-
-  .footer-brand p {
-    font-size: 0.85rem;
-    line-height: 1.7;
-    max-width: 280px;
-    color: rgba(255,255,255,0.55);
-  }
-
-  .footer-nav__heading {
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.35);
-    margin-bottom: 1rem;
-  }
-
-  .footer-nav ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
-
-  .footer-nav a,
-  .footer-contact a {
-    font-size: 0.88rem;
-    color: rgba(255,255,255,0.65);
-    transition: color 0.15s;
-  }
-  .footer-nav a:hover,
-  .footer-contact a:hover { color: var(--white); }
-
-  .footer-contact p {
-    font-size: 0.88rem;
-    margin-bottom: 0.55rem;
-    color: rgba(255,255,255,0.65);
-  }
-
-  .footer-address {
-    margin-top: 0.75rem;
-    font-size: 0.82rem !important;
-    color: rgba(255,255,255,0.45) !important;
-  }
-
-  .footer-social {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 1.5rem;
-    font-size: 0.78rem;
-    color: rgba(255,255,255,0.3);
-  }
-
-  .footer-bottom a {
-    color: rgba(255,255,255,0.3);
-    transition: color 0.15s;
-  }
-  .footer-bottom a:hover { color: rgba(255,255,255,0.6); }
-
-  @media (max-width: 768px) {
-    .footer-inner {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-    .footer-bottom {
-      flex-direction: column;
-      gap: 0.5rem;
-      text-align: center;
-    }
+  @media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
   }
 </style>
