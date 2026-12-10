@@ -27,6 +27,8 @@ collections:
           - { label: Facebook URL, name: facebook, widget: string, required: false, hint: "Full URL — leave blank to hide" }
           - { label: Instagram URL, name: instagram, widget: string, required: false, hint: "Full URL — leave blank to hide" }
           - { label: Threads URL, name: threads, widget: string, required: false, hint: "Full URL — leave blank to hide" }
+          - { label: Google — 'Leave a Review' Link, name: google_review_link, widget: string, required: false, hint: "In your Google Business Profile click 'Ask for reviews' (or 'Get more reviews') and copy the link it gives you. Leave blank to hide the button." }
+          - { label: Google — 'Read All Reviews' Link, name: google_reviews_page, widget: string, required: false, hint: "Search 'Estuary Escapes' on Google Maps, click Share and copy the link. Leave blank to hide the button." }
 
   # ── PAGES ────────────────────────────────────────────────────────────────────
 
