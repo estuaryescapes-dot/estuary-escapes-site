@@ -71,14 +71,18 @@ In the Netlify dashboard for this site:
 
 > **Note:** The site is configured to catch Netlify Identity invite/recovery/confirmation links and redirect them correctly to the CMS admin. This is handled in `src/layouts/Layout.astro`.
 
-### 5. Set Netlify as DNS (recommended)
+### 5. Point the domain at Netlify (keep DNS at HostPapa)
 
-For the custom domain to work properly with Netlify Identity, use Netlify DNS:
+**Do NOT switch nameservers to Netlify DNS.** Brian's email is hosted email (MX `mx.estuaryescapes.com.au.cust.a.hostedemail.com`, SPF `v=spf1 include:_spf.hostedemail.com ~all`). Those records live with the domain's current DNS (nameservers `ns1-wp.servername.online` / `ns2-wp.servername.online`, managed through HostPapa). Switching nameservers would drop them and break his email.
 
-1. In Netlify, go to **Domains** → click on `estuaryescapes.com.au`
-2. Click **Set up Netlify DNS**
-3. Copy the nameservers Netlify provides (e.g. `dns1.p05.nsone.net`)
-4. Log into the domain registrar and update the nameservers to Netlify's
+Instead, in the DNS zone that contains that MX record (not an empty cPanel zone), turn off any domain forwarding and change only:
+
+| Type | Host | Value |
+|---|---|---|
+| A | `@` (estuaryescapes.com.au) | Netlify's load balancer IP shown in Domain management (was `75.2.60.5`) |
+| CNAME | `www` | `estuary-escapes-com.netlify.app` |
+
+Delete any `AAAA` record on `@`. Leave every other record (MX, SPF TXT, any `mail`/`webmail`/`_dmarc`/`_domainkey` records, etc.) untouched.
 
 ---
 
