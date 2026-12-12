@@ -213,6 +213,6 @@ textarea.input { resize: vertical; min-height: 8rem; }
   .section-head p { font-size: 1rem; }
   .card { padding: 1.5rem; }
   .page-hero { padding: calc(var(--nav-h) + 2.5rem) 0 2.5rem; }
-  /* room for the fixed enquiry bar at the bottom of the screen */
-  body { padding-bottom: 68px; }
+  /* room for the floating enquiry bar + Netlify badge so the footer can scroll clear of both */
+  body { padding-bottom: 140px; }
 }
