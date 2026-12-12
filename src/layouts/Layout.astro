@@ -94,8 +94,9 @@ const localBusinessSchema = {
       rel="stylesheet"
     />
 
-    <!-- Netlify Identity -->
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <!-- The Netlify Identity widget is loaded only on /admin (public/admin/index.html).
+         Loading it here added a floating "Powered by Netlify" badge over the mobile enquiry bar.
+         Invite/recovery links still work via the is:inline redirect script below. -->
   </head>
 
   <body>
@@ -118,17 +119,5 @@ const localBusinessSchema = {
       <slot />
     </main>
     <Footer />
-
-    <script is:inline>
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on('init', function (user) {
-          if (!user) {
-            window.netlifyIdentity.on('login', function () {
-              document.location.href = '/admin/';
-            });
-          }
-        });
-      }
-    </script>
   </body>
 </html>

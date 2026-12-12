@@ -22,7 +22,7 @@ Built by Tom Allen as part of a web project using the playbook convention (React
 - **Trip badges are Brian's call** — "Most Popular" / "Top Seller in the Runoff" came from his Sintra site. They're an optional `badge` field per trip; a badge also highlights the card. Don't add badges he hasn't chosen.
 - **Reviews must be genuine** — the three testimonials and the "★ 5.0" rating claims came from the Sintra site and Tom confirmed they're real. Never invent or embellish reviews (Australian Consumer Law). No review/rating schema markup — Google ignores self-hosted reviews for LocalBusiness and it can look manipulative.
 - **Don't overstate where trips go** — locations are shown site-wide, not tied to specific trips (a half-day trip can't reach Shady Camp, 200 km away).
-- **Netlify Identity redirect** — the `is:inline` script in `Layout.astro` must stay as-is; it catches invite/recovery tokens and redirects them to `/admin/`. If this is moved to a regular `<script>` it will be deferred and race with the Identity widget.
+- **Netlify Identity redirect** — the `is:inline` script in `Layout.astro` must stay as-is; it catches invite/recovery tokens and redirects them to `/admin/`. If this is moved to a regular `<script>` it will be deferred and race with the Identity widget. The Identity **widget** script itself loads only on `/admin` — don't add it back to public pages; it injects a floating "Powered by Netlify" badge that covers the mobile enquiry bar.
 
 ## Content model
 
