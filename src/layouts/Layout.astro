@@ -94,8 +94,8 @@ const localBusinessSchema = {
       rel="stylesheet"
     />
 
-    <!-- The Netlify Identity widget is loaded only on /admin (public/admin/index.html).
-         Loading it here added a floating "Powered by Netlify" badge over the mobile enquiry bar.
+    <!-- The Netlify Identity widget is loaded only on /admin (public/admin/index.html); public pages don't need it.
+         Removed from here as the suspected source of a floating "Powered by Netlify" badge over the mobile enquiry bar.
          Invite/recovery links still work via the is:inline redirect script below. -->
   </head>
 
